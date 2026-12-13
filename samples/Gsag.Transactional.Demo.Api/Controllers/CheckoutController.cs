@@ -144,8 +144,8 @@ public class CheckoutController : ControllerBase
                     ["scenario"] = "payment-failure",
                     ["outcome"] = "rolled_back",
                     ["transactionNote"] = "PaymentService.FailCardDeclinedAsync threw PaymentDeclinedException before any SaveChanges. The outer Required scope was disposed without Complete() — observer received OnRollback. AfterRollback hooks ran. No data was written to the database.",
-                    ["hooksOutput"] = _collector.Events,
-                    ["publishedEvents"] = _eventBus.Events
+                    ["hooksOutput"] = _collector.GetEvents(),
+                    ["publishedEvents"] = _eventBus.GetEvents()
                 });
         }
     }
@@ -182,8 +182,8 @@ public class CheckoutController : ControllerBase
                     ["scenario"] = "inventory-failure",
                     ["outcome"] = "rolled_back",
                     ["transactionNote"] = "InventoryService.FailOutOfStockAsync threw InventoryException before SaveChanges. The outer scope disposed without Complete(). No inventory reservation or order was persisted.",
-                    ["hooksOutput"] = _collector.Events,
-                    ["publishedEvents"] = _eventBus.Events
+                    ["hooksOutput"] = _collector.GetEvents(),
+                    ["publishedEvents"] = _eventBus.GetEvents()
                 });
         }
     }
@@ -224,8 +224,8 @@ public class CheckoutController : ControllerBase
                     ["transactionNote"] = "AuditService.WriteAsync used [Transactional(RequiresNew)] — opened an independent scope and committed before the outer scope threw. " +
                                           "The outer Required scope then rolled back, but the AuditEntry is already persisted. " +
                                           "Verify: GET /checkout/audit-log should contain the entry despite this 400 response.",
-                    ["hooksOutput"] = _collector.Events,
-                    ["publishedEvents"] = _eventBus.Events
+                    ["hooksOutput"] = _collector.GetEvents(),
+                    ["publishedEvents"] = _eventBus.GetEvents()
                 });
         }
     }
@@ -267,8 +267,8 @@ public class CheckoutController : ControllerBase
                                           "When NotificationException was thrown, the proxy called scope.Complete() instead of disposing without it. " +
                                           "Order and payment records were saved before the throw — both persist. " +
                                           "Note: outcome is 'committed' even though this response is HTTP 400.",
-                    ["hooksOutput"] = _collector.Events,
-                    ["publishedEvents"] = _eventBus.Events
+                    ["hooksOutput"] = _collector.GetEvents(),
+                    ["publishedEvents"] = _eventBus.GetEvents()
                 });
         }
     }
@@ -332,8 +332,8 @@ public class CheckoutController : ControllerBase
                                           "All hooks ran in registration order after scope.Dispose() without Complete(). " +
                                           "Each hook represents a compensating action: releasing stock, alerting ops, updating status. " +
                                           "Check HooksOutput to see all hooks executed in sequence.",
-                    ["hooksOutput"] = _collector.Events,
-                    ["publishedEvents"] = _eventBus.Events
+                    ["hooksOutput"] = _collector.GetEvents(),
+                    ["publishedEvents"] = _eventBus.GetEvents()
                 });
         }
     }
@@ -432,5 +432,5 @@ public class CheckoutController : ControllerBase
     }
 
     private CheckoutResponse Build(string scenario, string outcome, string transactionNote, object? data = null, string? error = null) =>
-        new(scenario, outcome, transactionNote, data, _collector.Events, _eventBus.Events, error);
+        new(scenario, outcome, transactionNote, data, _collector.GetEvents(), _eventBus.GetEvents(), error);
 }
