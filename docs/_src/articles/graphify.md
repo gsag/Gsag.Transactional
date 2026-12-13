@@ -26,7 +26,7 @@ Se não estiver instalado, baixe de: https://docs.astral.sh/uv/
 
 O pacote `graphifyy` depende de `tree-sitter`, que requer compilação nativa C. No Windows, os **Microsoft C++ Build Tools** devem estar instalados antes de instalar o Graphify.
 
-Baixe de: https://visualstudio.microsoft.com/visual-cpp-build-tools/
+Baixe de: https://aka.ms/vs/17/release/vs_buildtools.exe
 
 Durante a instalação, selecione a workload **"C++ build tools"** (ou `Microsoft.VisualStudio.Workload.VCTools`).
 
