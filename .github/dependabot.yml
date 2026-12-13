@@ -1,27 +1,21 @@
 version: 2
 updates:
-  # Pacotes NuGet da biblioteca (o artefato final publicado no NuGet.org)
-  - package-ecosystem: "nuget"
-    directory: "/src/Gsag.Transactional.Core"
+  - package-ecosystem: nuget
+    directory: /src/Gsag.Transactional.Core
     schedule:
-      interval: "weekly"
+      interval: weekly
     open-pull-requests-limit: 5
     groups:
       library-packages:
         patterns:
           - "*"
 
-  # Pacotes NuGet dos testes da biblioteca
-  - package-ecosystem: "nuget"
-    directory: "/tests/Gsag.Transactional.Tests"
+  - package-ecosystem: nuget
+    directory: /tests/Gsag.Transactional.Tests
     schedule:
-      interval: "weekly"
+      interval: weekly
     open-pull-requests-limit: 5
     groups:
       test-packages:
         patterns:
           - "*"
-
-  # Ignorar explicitamente amostras e ferramentas que não integram o artefato final.
-  # Esses diretórios/arquivos simplesmente não são listados acima, portanto o
-  # Dependabot não abrirá PRs para eles.
