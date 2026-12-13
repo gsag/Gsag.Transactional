@@ -154,4 +154,4 @@ Avoid:
 
 # Graphify Workflow
 
-See `docs/graphify.md` for installation and usage instructions.
+See `docs/_src/articles/graphify.md` for installation and usage instructions.
