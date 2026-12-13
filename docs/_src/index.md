@@ -61,4 +61,7 @@ Control exactly which exceptions trigger rollback.
 ### [Architecture](articles/architecture.md)
 How DispatchProxy, TransactionScope, and AsyncLocal fit together.
 
+### [Graphify](articles/graphify.md)
+Generate and visualize the library architecture graph.
+
 </div>

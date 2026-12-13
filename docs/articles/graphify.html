@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Graphify — Configura&#231;&#227;o e Uso | Gsag.Transactional </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Graphify — Configura&#231;&#227;o e Uso | Gsag.Transactional ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/gsag/Gsag.Transactional/blob/knowledge-graph/docs/_src/articles/graphify.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="graphify--configuração-e-uso">Graphify — Configuração e Uso</h1>
+
+<p>Este documento descreve como instalar e executar o Graphify para gerar o grafo de arquitetura da biblioteca <code>Gsag.Transactional.Core</code>.</p>
+<h2 id="escopo">Escopo</h2>
+<p>O grafo representa <strong>apenas o código da biblioteca</strong> (<code>src/</code>), excluindo <code>docs/</code>, <code>tests/</code> e <code>samples/</code>.</p>
+<ul>
+<li><code>.graphifyignore</code>: define as pastas excluídas</li>
+<li><code>graphify-out/</code>: contém os artefatos gerados (não versionados pelo Git)</li>
+<li>Raiz do grafo: <code>src</code></li>
+</ul>
+<h2 id="pré-requisitos">Pré-requisitos</h2>
+<h3 id="1-uv">1. <code>uv</code></h3>
+<p>O Graphify é instalado via <code>uv tool</code>. Verifique se o <code>uv</code> está disponível:</p>
+<pre><code class="lang-powershell">uv --version
+</code></pre>
+<p>Se não estiver instalado, baixe de: <a href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a></p>
+<h3 id="2-microsoft-c-build-tools-apenas-windows">2. Microsoft C++ Build Tools (apenas Windows)</h3>
+<p>O pacote <code>graphifyy</code> depende de <code>tree-sitter</code>, que requer compilação nativa C. No Windows, os <strong>Microsoft C++ Build Tools</strong> devem estar instalados antes de instalar o Graphify.</p>
+<p>Baixe de: <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/">https://visualstudio.microsoft.com/visual-cpp-build-tools/</a></p>
+<p>Durante a instalação, selecione a workload <strong>&quot;C++ build tools&quot;</strong> (ou <code>Microsoft.VisualStudio.Workload.VCTools</code>).</p>
+<h2 id="instalação">Instalação</h2>
+<p>Execute, a partir da raiz do repositório:</p>
+<pre><code class="lang-powershell">uv tool install graphifyy
+</code></pre>
+<p>Verifique a instalação:</p>
+<pre><code class="lang-powershell">graphify --version
+</code></pre>
+<h2 id="geração-do-grafo">Geração do Grafo</h2>
+<h3 id="1-extrair-o-grafo-estrutural-da-biblioteca">1. Extrair o grafo estrutural da biblioteca</h3>
+<pre><code class="lang-powershell">graphify extract src --code-only --force --no-viz --out .
+</code></pre>
+<p>Isso gera <code>graphify-out/graph.json</code> na raiz do repositório.</p>
+<h3 id="2-gerar-a-visualização-html-interativa">2. Gerar a visualização HTML interativa</h3>
+<pre><code class="lang-powershell">graphify export html
+</code></pre>
+<h3 id="3-medir-a-redução-estimada-de-tokens">3. Medir a redução estimada de tokens</h3>
+<pre><code class="lang-powershell">graphify benchmark graphify-out\graph.json
+</code></pre>
+<h2 id="resumo-dos-comandos">Resumo dos comandos</h2>
+<table>
+<thead>
+<tr>
+<th>Objetivo</th>
+<th>Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instalar Graphify</td>
+<td><code>uv tool install graphifyy</code></td>
+</tr>
+<tr>
+<td>Extrair grafo da biblioteca</td>
+<td><code>graphify extract src --code-only --force --no-viz --out .</code></td>
+</tr>
+<tr>
+<td>Re-extrair após mudanças no source</td>
+<td>Mesmo comando acima</td>
+</tr>
+<tr>
+<td>Visualização HTML interativa</td>
+<td><code>graphify export html</code></td>
+</tr>
+<tr>
+<td>Benchmark de tokens</td>
+<td><code>graphify benchmark graphify-out\graph.json</code></td>
+</tr>
+<tr>
+<td>Grafo direcionado (fluxo de chamadas)</td>
+<td><code>graphify extract src --code-only --directed --force --no-viz --out .</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="arquivos-relevantes">Arquivos relevantes</h2>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.graphifyignore</code></td>
+<td>Exclui <code>docs/</code>, <code>tests/</code>, <code>samples/</code> do escopo do Graphify</td>
+</tr>
+<tr>
+<td><code>.gitignore</code></td>
+<td>Ignora <code>graphify-out/*</code> (artefatos gerados)</td>
+</tr>
+<tr>
+<td><code>graphify-out/</code></td>
+<td>Artefatos gerados pelo Graphify (não versionados)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="notas">Notas</h2>
+<ul>
+<li>O grafo não direcionado (padrão) é preferido para clusterização comunitária e exploração arquitetônica ampla.</li>
+<li>Use <code>--directed</code> para um grafo separado ao rastrear direção de chamadas ou dependências.</li>
+<li>Os valores de benchmark estimam o contexto necessário por travessia de grafo versus carregamento do corpus diretamente; <strong>não são medições de billing de API</strong>.</li>
+<li>Os artefatos em <code>graphify-out/</code> não devem ser commitados no Git.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Gsag.Transactional — MIT License
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
