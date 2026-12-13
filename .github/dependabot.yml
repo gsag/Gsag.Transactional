@@ -1,15 +1,21 @@
 version: 2
 updates:
   - package-ecosystem: nuget
-    directory: /
+    directory: /src/Gsag.Transactional.Core
     schedule:
       interval: weekly
-      day: monday
     open-pull-requests-limit: 5
+    groups:
+      library-packages:
+        patterns:
+          - "*"
 
-  - package-ecosystem: github-actions
-    directory: /
+  - package-ecosystem: nuget
+    directory: /tests/Gsag.Transactional.Tests
     schedule:
       interval: weekly
-      day: monday
     open-pull-requests-limit: 5
+    groups:
+      test-packages:
+        patterns:
+          - "*"

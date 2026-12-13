@@ -280,7 +280,7 @@ public class CheckoutIntegrationTests : IAsyncLifetime
         await Assert.ThrowsAsync<PaymentDeclinedException>(() => checkout.ProcessWithPaymentFailureAsync(CancellationToken.None));
 
         // AfterCompletion must have fired — its message lands in the collector
-        Assert.Contains(collector.Events, e => e.Contains("AfterCompletion"));
+        Assert.Contains(collector.GetEvents(), e => e.Contains("AfterCompletion"));
     }
 
     // -------------------------------------------------------------------------
