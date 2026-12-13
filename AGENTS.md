@@ -197,3 +197,11 @@ scripts\graphify\setup-graphify.bat
 ```
 
 The setup script verifies `uv` and `graphify`, maintains `.graphifyignore`, builds the graph from `src`, generates the HTML visualization, and runs the token benchmark.
+
+## Windows Prerequisite
+
+`graphifyy` depends on `tree-sitter`, which requires native C compilation. On Windows, the **Microsoft C++ Build Tools** must be installed before running `setup-graphify.ps1`, otherwise `uv tool install graphifyy` will fail:
+
+https://visualstudio.microsoft.com/visual-cpp-build-tools/
+
+The script prints a warning reminder when run on Windows.

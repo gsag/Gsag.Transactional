@@ -21,6 +21,18 @@ if (-not (Test-CommandExists -Name 'uv')) {
 
 if (-not (Test-CommandExists -Name 'graphify')) {
     Write-Host 'graphify was not found. Installing graphifyy with uv...'
+
+    # On Windows, graphifyy depends on tree-sitter which requires native
+    # compilation. Ensure the Microsoft C++ Build Tools are installed before
+    # proceeding, otherwise the uv tool install will fail.
+    if ([Environment]::OSVersion.Platform -eq 'Win32NT') {
+        Write-Host ''
+        Write-Host 'WARNING (Windows): graphifyy depends on tree-sitter, which requires'
+        Write-Host 'the Microsoft C++ Build Tools to compile native extensions.'
+        Write-Host 'Install them from: https://visualstudio.microsoft.com/visual-cpp-build-tools/'
+        Write-Host ''
+    }
+
     uv tool install graphifyy
 }
 
