@@ -6,7 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <!-- CS1574: unresolved cref in internal XML docs — not consumer-facing -->
-    <NoWarn>$(NoWarn);1574</NoWarn>
+    <NoWarn>$(NoWarn);1574;NU1902</NoWarn>
+    <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
 
     <!-- Package identity -->
     <IsPackable>true</IsPackable>
