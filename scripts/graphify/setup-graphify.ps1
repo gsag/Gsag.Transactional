@@ -15,6 +15,58 @@ function Test-CommandExists {
     return $null -ne (Get-Command $Name -ErrorAction SilentlyContinue)
 }
 
+function Test-CppBuildToolsInstalled {
+    # Check for cl.exe in common MSBuild locations
+    $candidates = @(
+        "${env:ProgramFiles(x86)}\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\*\bin\Hostx64\x64\cl.exe",
+        "${env:ProgramFiles}\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\*\bin\Hostx64\x64\cl.exe",
+        "${env:ProgramFiles(x86)}\Microsoft Visual Studio\*\2022\BuildTools\VC\Tools\MSVC\*\bin\Hostx64\x64\cl.exe"
+    )
+
+    foreach ($candidate in $candidates) {
+        if (Get-ChildItem -Path $candidate -ErrorAction SilentlyContinue) {
+            return $true
+        }
+    }
+    return $false
+}
+
+function Install-CppBuildTools {
+    Write-Host ''
+    Write-Host 'Installing Microsoft C++ Build Tools (required for tree-sitter native compilation)...'
+
+    # Try winget first if available
+    if (Test-CommandExists -Name 'winget') {
+        Write-Host 'Installing via winget...'
+        winget install Microsoft.VisualStudio.2022.BuildTools --accept-source-agreements --accept-package-agreements
+        if (Test-CppBuildToolsInstalled) {
+            Write-Host 'C++ Build Tools installed via winget.'
+            return
+        }
+        Write-Host 'winget install did not register Build Tools. Trying direct installer...'
+    }
+
+    # Download the web installer directly from Microsoft
+    $installerPath = Join-Path $env:TEMP 'vs_buildtools.exe'
+    if (-not (Test-Path -LiteralPath $installerPath)) {
+        Write-Host 'Downloading vs_buildtools.exe from Microsoft...'
+        Invoke-WebRequest -Uri 'https://aka.ms/vs/17/release/vs_buildtools.exe' -OutFile $installerPath
+    }
+
+    Write-Host 'Running vs_buildtools.exe installer (this may take several minutes)...'
+    $process = Start-Process -FilePath $installerPath -ArgumentList '--quiet', '--wait', '--norestart', '--add', 'Microsoft.VisualStudio.Workload.VCTools' -Wait -Passthru
+
+    if ($process.ExitCode -ne 0) {
+        throw "C++ Build Tools installer exited with code $($process.ExitCode). Install manually from https://visualstudio.microsoft.com/visual-cpp-build-tools/ and re-run this script."
+    }
+
+    if (-not (Test-CppBuildToolsInstalled)) {
+        throw 'C++ Build Tools installation completed but cl.exe was not found. Restart your machine and re-run this script.'
+    }
+
+    Write-Host 'C++ Build Tools installed successfully.'
+}
+
 if (-not (Test-CommandExists -Name 'uv')) {
     throw 'uv is required. Install it from https://docs.astral.sh/uv/ and run this script again.'
 }
@@ -26,11 +78,11 @@ if (-not (Test-CommandExists -Name 'graphify')) {
     # compilation. Ensure the Microsoft C++ Build Tools are installed before
     # proceeding, otherwise the uv tool install will fail.
     if ([Environment]::OSVersion.Platform -eq 'Win32NT') {
-        Write-Host ''
-        Write-Host 'WARNING (Windows): graphifyy depends on tree-sitter, which requires'
-        Write-Host 'the Microsoft C++ Build Tools to compile native extensions.'
-        Write-Host 'Install them from: https://visualstudio.microsoft.com/visual-cpp-build-tools/'
-        Write-Host ''
+        if (-not (Test-CppBuildToolsInstalled)) {
+            Install-CppBuildTools
+        } else {
+            Write-Host 'C++ Build Tools already installed.'
+        }
     }
 
     uv tool install graphifyy
